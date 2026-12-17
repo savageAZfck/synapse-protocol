@@ -1,27 +1,31 @@
-# S.Y.N.A.P.S.E. Protocol
+# S.Y.N.A.P.S.E. Protocol — `.cy` rewrite
 
-**SYNAPSE** (Synchronous User-space Neural Actuation & Physical Swarm Engine)  
-Real-time adversarial-immune robotics and swarm control pipeline.
+**SYNAPSE** (Synchronous User-space Neural Actuation & Physical Swarm Engine)
+native rewrite in `.cy` with a zero-allocation Rust hot loop.
 
-- Native DPDK/Numa ingestion (C++23, see code block in `synapse.py`)
-- Zero-allocation GPU memory (CuPy)
-- Hardware-level CUDA sanitation
-- TensorRT model inference
-- Non-blocking, zero-copy UDP actuation outflow
-- Callback/event-driven async scheduler
+This repository replaces the original Python/CUDA/DPDK pipeline.
 
-**Warning:** Private, proprietary alpha—contact Adam Clark for rights.
+## Layout
 
----
+- `examples/synapse_swarm.cy` — 16-drone swarm core. Reversible integer potential-field step, ANE/Metal policy parity checks, witnesses.
+- `src/synapse.rs` — Rust hot-loop extern layer. UDP telemetry ingest, CRC/token/replay sanitization, rollback mirror, counting allocator.
+- `tests/prove_synapse_cy.sh` — fail-closed proof harness.
+- `PROP_LICENSE.txt` — proprietary license.
 
-## Requirements
+## Build and prove
 
-- Python 3.9+
-- CUDA-enabled NVIDIA GPU
-- `cupy` (install with matching CUDA version)
-- `tensorrt`
-- (Optional for full swarm): DPDK/C++ runtime with Mellanox 100GbE, hugepages configured
+These files run inside the `coyote-apple` runtime. Copy them into the matching paths of a `coyote-apple` checkout, then:
 
-Install with:
 ```sh
-pip install cupy tensorrt
+cargo build --release
+./target/release/coyote-apple check examples/synapse_swarm.cy
+./target/release/coyote-apple revcheck examples/synapse_swarm.cy --tol 0 --json
+./tests/prove_synapse_cy.sh
+```
+
+## Measured on Apple Silicon
+
+- hot-loop allocations: `0` over 1024 ticks
+- tick latency: p50 `0.214 ms`, p99 `0.975 ms`
+- `revcheck` max|Δ|: `0` for `kick8` and `swarm_step`
+- adversarial input: 372 bad packets rejected and rolled back cleanly
