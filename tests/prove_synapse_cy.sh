@@ -35,7 +35,7 @@ need() {
 
 for t in awk sed grep timeout; do need "$t"; done
 
-[ -x "$BIN" ] || fail "missing binary: $BIN (build: cargo build --release --manifest-path $ROOT/Cargo.toml)"
+[ -x "$BIN" ] || fail "missing binary: $BIN (build: $ROOT/build.sh)"
 [ -f "$SRC" ] || fail "missing example: $SRC"
 
 # key=value / key value token extractor for the organism's report lines
