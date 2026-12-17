@@ -817,6 +817,10 @@ fn arg_vec_i64(args: &[Val], i: usize) -> Result<Vec<i64>, String> {
     }
 }
 
+pub fn cli(_cmd: &str, _args: &[String]) -> Option<Result<(), String>> {
+    None
+}
+
 pub fn bind_all(vm: &mut Vm, source: Option<&Path>) {
     SOURCE.with(|s| *s.borrow_mut() = source.map(|p| p.to_path_buf()));
 
