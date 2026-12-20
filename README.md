@@ -11,7 +11,7 @@ This repository replaces the original Python/CUDA/DPDK pipeline.
 - `src/synapse.rs` — Rust hot-loop extern layer. UDP telemetry ingest, CRC/token/replay sanitization, rollback mirror.
 - `build.sh` — builds the organism against a `coyote-apple` engine checkout.
 - `tests/prove_synapse_cy.sh` — fail-closed proof harness.
-- `PROP_LICENSE.txt` — proprietary license.
+- `PROP_LICENSE.txt` — source-available proprietary license (source open, commercial use by written consent).
 
 ## Separation from the engine
 
